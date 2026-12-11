@@ -1,145 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Techline Computer Solutions</title>
-<style>
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-  body {
-    font-family: sans-serif;
-    margin: 0;
-    color: #ffffff;
-    line-height: 1.6;
-    font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
-    background-color: #0f172a;
-    position: relative;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(rgba(15, 23, 42, 0.40), rgba(15, 23, 42, 0.40)), url('hero-bg.jpg') center center / cover no-repeat;
-    z-index: -1;
-  }
-  nav, header, section, footer {
-    background: transparent;
-    color: #ffffff;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-  }
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: clamp(1rem, 2vw, 1.5rem) clamp(1.25rem, 4vw, 3rem);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  nav a {
-    color: #ffffff;
-    text-decoration: none;
-    margin-left: clamp(0.75rem, 2vw, 1.5rem);
-  }
-  header {
-    text-align: center;
-    width: min(92%, 1100px);
-    margin: auto;
-    padding: clamp(3rem, 8vw, 6rem) 1rem clamp(2rem, 5vw, 4rem);
-  }
-  h1 {
-    font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
-    line-height: 1.15;
-    margin: 0 0 1rem;
-  }
-  h2 {
-    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
-    line-height: 1.2;
-    margin: 0.25rem 0 1rem;
-  }
-  h3 {
-    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
-    margin-top: 0;
-  }
-  .btn {
-    display: inline-block;
-    padding: clamp(0.6rem, 1.2vw, 0.85rem) clamp(1.2rem, 2.5vw, 1.75rem);
-    margin: 0.4rem;
-    border-radius: 4px;
-    text-decoration: none;
-    background: #0284c7;
-    color: #ffffff;
-    text-shadow: none;
-  }
-  .sec {
-    width: min(92%, 1280px);
-    margin: auto;
-    padding: clamp(2rem, 5vw, 4rem) 0;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: clamp(1rem, 2.5vw, 2rem);
-    margin-top: 1.5rem;
-  }
-  .card {
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    padding: clamp(1.25rem, 2.5vw, 2rem);
-    border-radius: 8px;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(6px);
-  }
-  footer {
-    text-align: center;
-    padding: clamp(2rem, 4vw, 3rem) 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-  }
-</style>
-
-
-
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      color: #ffffff;
+      line-height: 1.6;
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
+      background-color: #0f172a;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)), url('hero-bg.jpg') center center / cover no-repeat;
+      z-index: -1;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+    }
+    nav, header, section, footer {
+      background: transparent;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: clamp(1rem, 2vw, 1.5rem) clamp(1.25rem, 4vw, 3rem);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: clamp(0.75rem, 2vw, 1.5rem);
+    }
+    .container {
+      width: min(92%, 1280px);
+      margin-inline: auto;
+    }
+    header {
+      text-align: center;
+      width: min(92%, 1100px);
+      margin-inline: auto;
+      padding: clamp(2.5rem, 7vw, 5.5rem) 1rem clamp(2rem, 5vw, 4rem);
+    }
+    h1 {
+      font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+      line-height: 1.2;
+      margin: 0.25rem 0 1rem;
+    }
+    h3 {
+      font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+      margin-top: 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: clamp(0.6rem, 1.2vw, 0.85rem) clamp(1.2rem, 2.5vw, 1.75rem);
+      margin: 0.4rem;
+      border-radius: 4px;
+      text-decoration: none;
+      background: #0284c7;
+      color: #ffffff;
+      text-shadow: none;
+    }
+    .sec {
+      padding: clamp(1.75rem, 4.5vw, 3.5rem) 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: clamp(1rem, 2.5vw, 2rem);
+      margin-top: 1.5rem;
+    }
+    .card {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    footer {
+      margin-top: auto;
+      width: 100%;
+      text-align: center;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    footer .container {
+      max-width: 800px;
+    }
+    footer p {
+      margin: 0.5rem 0 0;
+      font-size: clamp(1rem, 0.95rem + 0.4vw, 1.25rem);
+      word-break: break-word;
+    }
+  </style>
 </head>
 <body>
   <nav>
     <strong>Techline</strong>
-    <div><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  </nav>
-  <header id="home">
-    <h1>Techline Computer Solutions</h1>
-    <p>Supporting your business with IT strategy, architecture, and rollout.</p>
-    <a href="#contact" class="btn">Start Today</a>
-    <a href="#about" class="btn" style="background:rgba(255, 255, 255, 0.15)">Learn More</a>
-  </header>
-  <section id="about" class="sec">
-    <small style="color:#38bdf8;font-weight:bold;">ABOUT US</small>
-    <h2>IT Specialists</h2>
-    <p>If your tech setup feels incomplete, our team maximizes your modern hardware and software investments while respecting any budget.</p>
-  </section>
-  <section class="sec">
-    <h2>Core Strengths</h2>
-    <p>We modernize companies using virtual, cloud, and on-premises systems.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Networks</h3>
-        <p>High-speed switching, fiber optics, firewalls, and VoIP traffic prioritization.</p>
-      </div>
-      <div class="card">
-        <h3>Cloud</h3>
-        <p>Managed infrastructure across Azure, AWS, private data centers, or third-party hosts.</p>
-      </div>
-      <div class="card">
-        <h3>Remote Work</h3>
-        <p>Secure mobile workforce tools via Citrix and Azure Virtual Desktop over any network.</p>
-      </div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
-  </section>
+  </nav>
+
+  <main>
+    <header id="home">
+      <h1>Techline Computer Solutions</h1>
+      <p>Supporting your business with IT strategy, architecture, and rollout.</p>
+      <a href="#contact" class="btn">Start Today</a>
+      <a href="#about" class="btn" style="background:rgba(255, 255, 255, 0.15)">Learn More</a>
+    </header>
+
+    <section id="about" class="sec container">
+      <small style="color:#38bdf8;font-weight:bold;">ABOUT US</small>
+      <h2>IT Specialists</h2>
+      <p>If your tech setup feels incomplete, our team maximizes your modern hardware and software investments while respecting any budget.</p>
+    </section>
+
+    <section class="sec container">
+      <h2>Core Strengths</h2>
+      <p>We modernize companies using virtual, cloud, and on-premises systems.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Networks</h3>
+          <p>High-speed switching, fiber optics, firewalls, and VoIP traffic prioritization.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud</h3>
+          <p>Managed infrastructure across Azure, AWS, private data centers, or third-party hosts.</p>
+        </div>
+        <div class="card">
+          <h3>Remote Work</h3>
+          <p>Secure mobile workforce tools via Citrix and Azure Virtual Desktop over any network.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer id="contact">
-    <h2>Contact Us</h2>
-    <p>Email: <a href="mailto:info@techlinecs.com" style="color:#38bdf8">info@techlinecs.com</a></p>
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:info@techlinecs.com" style="color:#38bdf8">info@techlinecs.com</a></p>
+    </div>
   </footer>
 </body>
 </html>
